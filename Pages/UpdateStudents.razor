@@ -1,0 +1,94 @@
+@page "/student/edit/{Id:int}"
+@inject IStudentsApi Api
+@inject NavigationManager Nav
+
+<h3>Edit Student</h3>
+
+@if (_loading)
+{
+    <p>Loading...</p>
+}
+else if (!string.IsNullOrWhiteSpace(_error))
+{
+    <p style="color:red">@_error</p>
+}
+else
+{
+    <EditForm Model="_model" OnValidSubmit="Save">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div>
+            <label>Full name</label>
+            <InputText @bind-Value="_model.FullName" />
+        </div>
+
+        <div>
+            <label>Phone</label>
+            <InputNumber @bind-Value="_model.Phone" />
+        </div>
+
+        <div>
+            <label>Birth date</label>
+            <InputNumber @bind-Value="_model.BirthDate" />
+        </div>
+
+
+        <button type="submit" disabled="@_saving">Save</button>
+        <button type="button" @onclick="Back">Cancel</button>
+    </EditForm>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private UpdateStudentRequest _model = new();
+    private bool _loading = true;
+    private bool _saving;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var student = await Api.GetByIdAsync(Id);
+            if (student is null)
+            {
+                _error = "Student not found";
+                return;
+            }
+
+            _model.FullName = student.FullName;
+            _model.Phone = student.Phone;
+            @* _model.BirthDate = student.BirthDate; *@
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task Save()
+    {
+        _saving = true;
+        try
+        {
+            await Api.UpdateAsync(Id, _model);
+            Nav.NavigateTo("/student");
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _saving = false;
+        }
+    }
+
+    void Back() => Nav.NavigateTo("/student");
+}
