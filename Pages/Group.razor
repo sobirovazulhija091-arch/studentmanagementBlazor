@@ -1,0 +1,65 @@
+@page "/group"
+@using BlazorWasm.Entities
+@inject BlazorWasm.Services.IGroupApi Api
+@inject NavigationManager Nav
+
+<h3>Groups</h3>
+
+@* <button @onclick="GoCreate">+ Add group</button> *@
+
+@if (_loading)
+{
+    <p>Loading...</p>
+}
+else if (!string.IsNullOrWhiteSpace(_error))
+{
+    <p style="color:red">@_error</p>
+}
+else if (_group.Count == 0)
+{
+    <p>No groups.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Id</th><th>Fullname</th><th>Phone</th><th>Birthdate</th><th>GroupId</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var s in _group)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.IsActive</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<GroupDto> _group = new();
+    private bool _loading = true;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+          _group = await Api.GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    @* void GoCreate() => Nav.NavigateTo("/Group/create"); *@
+   
+    }

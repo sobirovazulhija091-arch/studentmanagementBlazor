@@ -5,7 +5,6 @@ using System.Text.Json;
 using BlazorWasm.Entities;
 using BlazorWasm.Services;
 
-namespace blazor_wasm.Services;
 
 public class StudentsApi: IStudentsApi
 {
@@ -71,29 +70,31 @@ public class StudentsApi: IStudentsApi
         throw new Exception($"Invalid response while getting student by id {id}: {ex.Message}", ex);
     }
 }
-}    public async Task UpdateAsync(int id, UpdateStudentRequest req, CancellationToken ct = default)
+  public async Task UpdateAsync(int id, UpdateStudentRequest req, CancellationToken ct = default)
+{
+    req.Id = id;
+
+    var res = await _http.PutAsJsonAsync($"api/Student?studentid={id}", req, ct);
+    var body = await res.Content.ReadAsStringAsync(ct);
+
+    if (!res.IsSuccessStatusCode)
     {
-        var res = await _http.PutAsJsonAsync($"api/Student/{id}", req, ct);
-        var body = await res.Content.ReadAsStringAsync(ct);
-
-        if (!res.IsSuccessStatusCode)
-        {
-            throw new Exception(string.IsNullOrWhiteSpace(body)
-                ? $"Update failed: {(int)res.StatusCode} {res.ReasonPhrase}"
-                : body);
-        }
+        throw new Exception(string.IsNullOrWhiteSpace(body)
+            ? $"Update failed: {(int)res.StatusCode} {res.ReasonPhrase}"
+            : body);
     }
+}
 
-    public async Task DeleteAsync(int id, CancellationToken ct = default)
+   public async Task DeleteAsync(int id, CancellationToken ct = default)
+{
+    var res = await _http.DeleteAsync($"api/Student?studentid={id}", ct);
+    var body = await res.Content.ReadAsStringAsync(ct);
+
+    if (!res.IsSuccessStatusCode)
     {
-        var res = await _http.DeleteAsync($"api/Student/{id}", ct);
-        var body = await res.Content.ReadAsStringAsync(ct);
-
-        if (!res.IsSuccessStatusCode)
-        {
-            throw new Exception(string.IsNullOrWhiteSpace(body)
-                ? $"Delete failed: {(int)res.StatusCode} {res.ReasonPhrase}"
-                : body);
-        }
+        throw new Exception(string.IsNullOrWhiteSpace(body)
+            ? $"Delete failed: {(int)res.StatusCode} {res.ReasonPhrase}"
+            : body);
     }
+}
 }
