@@ -15,8 +15,8 @@ else if (!string.IsNullOrWhiteSpace(_error))
 else
 {
     <EditForm Model="_model" OnValidSubmit="Save">
-        <DataAnnotationsValidator />
-        <ValidationSummary />
+        @* <DataAnnotationsValidator />
+        <ValidationSummary /> *@
 
         <div>
             <label>Full name</label>
@@ -60,7 +60,7 @@ else
 
             _model.FullName = student.FullName;
             _model.Phone = student.Phone;
-            @* _model.BirthDate = student.BirthDate; *@
+            _model.BirthDate = student.BirthDate;
         }
         catch (Exception ex)
         {

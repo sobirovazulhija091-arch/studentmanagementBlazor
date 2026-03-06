@@ -55,11 +55,11 @@ public class StudentsApi: IStudentsApi
         return student ?? new StudentDto();
     }
 
-    public async Task<StudentDto?> GetByIdAsync(int id, CancellationToken ct = default)
+   public async Task<StudentDto?> GetByIdAsync(int id, CancellationToken ct = default)
 {
     try
     {
-       var resp = await _http.GetFromJsonAsync<ApiResponse<StudentDto>>($"api/Student/studentid?studentid={id}", ct);
+        var resp = await _http.GetFromJsonAsync<ApiResponse<StudentDto>>($"api/Student/{id}", ct);
         return resp?.Data;
     }
     catch (HttpRequestException ex)
@@ -70,6 +70,7 @@ public class StudentsApi: IStudentsApi
     {
         throw new Exception($"Invalid response while getting student by id {id}: {ex.Message}", ex);
     }
+}
 }    public async Task UpdateAsync(int id, UpdateStudentRequest req, CancellationToken ct = default)
     {
         var res = await _http.PutAsJsonAsync($"api/Student/{id}", req, ct);

@@ -5,8 +5,8 @@
 <h3>Create Student</h3>
 
 <EditForm Model="_model" OnValidSubmit="Create">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
+    @* <DataAnnotationsValidator />
+    <ValidationSummary /> *@
 
     <div>
         <label>Full name</label>
@@ -28,8 +28,8 @@
 
      <div>
         <label>Group id</label>
-        <InputNumber @bind-Value="_model.BirthDate" />
-        <ValidationMessage For="() => _model.BirthDate" />
+        <InputNumber @bind-Value="_model.GroupId" />
+        <ValidationMessage For="() => _model.GroupId" />
     </div>
 
     <button type="submit" disabled="@_saving">Save</button>

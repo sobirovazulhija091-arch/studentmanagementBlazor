@@ -24,7 +24,7 @@ else
     <table class="table">
         <thead>
         <tr>
-            <th>Id</th><th>Fullname</th><th>Email</th><th>Birthdate</th><th></th>
+            <th>Id</th><th>Fullname</th><th>Phone</th><th>Birthdate</th><th>GroupId</th><th></th>
         </tr>
         </thead>
         <tbody>
@@ -36,7 +36,6 @@ else
                 <td>@s.Phone</td>
                 <td>@s.BirthDate</td>
                 <td>@s.GroupId</td>
-
                 <td>
                     <button @onclick="() => GoEdit(s.Id)">Edit</button>
                     <button @onclick="() => Delete(s.Id)">Delete</button>
