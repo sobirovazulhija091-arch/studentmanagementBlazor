@@ -1074,10 +1074,10 @@ C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\refint\BlazorWasm.dll
 C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\BlazorWasm.pdb
 C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\ref\BlazorWasm.dll
 C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\BlazorWasm.sourcelink.json
-C:\Users\Azik\Desktop\BlazorWasm\bin\Debug\net9.0\wwwroot\_framework\BlazorWasm.9m30p9acvg.wasm
-C:\Users\Azik\Desktop\BlazorWasm\bin\Debug\net9.0\wwwroot\_framework\BlazorWasm.768w0e7v78.pdb
-C:\Users\Azik\Desktop\BlazorWasm\bin\Debug\net9.0\wwwroot\_framework\BlazorWasm.9m30p9acvg.wasm.gz
-C:\Users\Azik\Desktop\BlazorWasm\bin\Debug\net9.0\wwwroot\_framework\BlazorWasm.768w0e7v78.pdb.gz
-C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\compressed\gciyddqrjp-9m30p9acvg.gz
-C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\compressed\tudd5v6cch-768w0e7v78.gz
-C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\compressed\x4wvadekql-vcet9d9s59.gz
+C:\Users\Azik\Desktop\BlazorWasm\bin\Debug\net9.0\wwwroot\_framework\BlazorWasm.a0kd6xa5cx.wasm
+C:\Users\Azik\Desktop\BlazorWasm\bin\Debug\net9.0\wwwroot\_framework\BlazorWasm.dfb3p73s55.pdb
+C:\Users\Azik\Desktop\BlazorWasm\bin\Debug\net9.0\wwwroot\_framework\BlazorWasm.a0kd6xa5cx.wasm.gz
+C:\Users\Azik\Desktop\BlazorWasm\bin\Debug\net9.0\wwwroot\_framework\BlazorWasm.dfb3p73s55.pdb.gz
+C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\compressed\gciyddqrjp-a0kd6xa5cx.gz
+C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\compressed\tudd5v6cch-dfb3p73s55.gz
+C:\Users\Azik\Desktop\BlazorWasm\obj\Debug\net9.0\compressed\x4wvadekql-swofhgpcx1.gz

@@ -1,11 +1,13 @@
 @page "/student/create"
 @inject IStudentsApi Api
+@inject IGroupApi  GApi
+
 @inject NavigationManager Nav
 
 <h3>Create Student</h3>
 
 <EditForm Model="_model" OnValidSubmit="Create">
-    @* <DataAnnotationsValidator />
+     @* <DataAnnotationsValidator />
     <ValidationSummary /> *@
 
     <div>
@@ -27,8 +29,16 @@
     </div>
 
      <div>
-        <label>Group id</label>
-        <InputNumber @bind-Value="_model.GroupId" />
+        <label >Group id</label>
+         <InputSelect @bind-Value="_model.GroupId" class="form-control">
+        <option value="">-- Select Group --</option>
+
+        @foreach (var group in _groups)
+        {
+            <option value="@group.Id">@group.Name</option>
+        }
+
+    </InputSelect>
         <ValidationMessage For="() => _model.GroupId" />
     </div>
 
@@ -43,8 +53,14 @@
 
 @code {
     private CreateStudentRequest _model = new();
+    private List<GroupDto> _groups = new();
     private bool _saving;
     private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _groups = await GApi.GetAllAsync();
+    }
 
     private async Task Create()
     {
@@ -65,6 +81,5 @@
             _saving = false;
         }
     }
-
-    void Back() => Nav.NavigateTo("/student");
+   void Back() => Nav.NavigateTo("/student");
 }
